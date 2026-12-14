@@ -1,18 +1,21 @@
-"""Write one late excuse for the make.fun bounty entry."""
+"""Emit the single late excuse entered in this bounty."""
 
-import os
+from pathlib import Path
 
-EXCUSE = (
+LINE = (
     "Sorry I'm late \u2014 dream-you held this meeting "
     "and wouldn't stop asking questions."
 )
+TARGET = Path("/output/entry.txt")
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(EXCUSE + "\n")
+def write_entry(target: Path = TARGET) -> None:
+    """Store LINE as UTF-8 text, creating the output folder if needed."""
+    if not 1 <= len(LINE) <= 160:
+        raise ValueError("the excuse must fit within 160 characters")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
